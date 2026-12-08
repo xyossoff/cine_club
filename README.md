@@ -68,25 +68,7 @@ Exemple de corps pour POST /media :
 
 json
 { "title": "Dune", "type": "film", "years": 1965, "description": "Science-fiction" }
-Structure du projet
-cine_club/
-├── .github/workflows/ci.yml   # intégration continue
-├── back-end/
-│   ├── src/
-│   │   ├── server.js          # démarre le serveur
-│   │   ├── app.js             # routes, validation, erreurs (createApp)
-│   │   ├── db.js              # accès SQLite (createDb)
-│   │   └── errors.js          # ValidationError, NotFoundError
-│   ├── test/
-│   │   ├── db.test.js         # tests de la base
-│   │   └── api.test.js        # tests de l'API
-│   ├── eslint.config.js
-│   └── package.json
-├── front-end/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js                 # fetch + manipulation du DOM
-└── README.md
+
 Choix de conception
 createApp(db) et createDb(chemin) sont des fonctions qui reçoivent leurs dépendances. Les tests utilisent une base en mémoire (:memory:) sur un port libre : aucun fichier réel n'est touché.
 Requêtes préparées (?) pour toutes les valeurs envoyées à SQLite, et liste blanche des colonnes modifiables : pas d'injection SQL.
