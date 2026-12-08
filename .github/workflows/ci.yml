@@ -1,3 +1,4 @@
+name: CI
 
 on:
   push:
@@ -7,12 +8,22 @@ on:
 jobs:
   verifier:
     runs-on: ubuntu-latest
+
+    # Toutes les étapes "run" s'exécutent dans back-end/
+    defaults:
+      run:
+        working-directory: back-end
+
     steps:
       - uses: actions/checkout@v7
+
+      # Un SEUL setup-node, avec le chemin du lockfile
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: back-end/package-lock.json
+
       - run: npm ci
       - run: npm run lint
       - run: npm test
