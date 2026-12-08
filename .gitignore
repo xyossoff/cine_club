@@ -1,0 +1,9 @@
+# Dépendances installées par npm
+node_modules/
+
+# Bases de données SQLite (et le fichier temporaire créé pendant les écritures)
+*.db
+*.db-journal
+
+# Fichiers déposés par les utilisateurs (étape 3)
+uploads/
