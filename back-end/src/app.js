@@ -125,9 +125,8 @@ function createApp(db) {
   - ValidationError == status 400 --> err.message
   - NotFoundError == status 404 --> err.message
   - others == status 500 --> "Erreur Interne du serveur"
-  eslint-disable-next-line no-unused-vars
 */
-
+//eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
     if (err.type === "entity.parse.failed") {
       return res.status(400).json({ error: "Corps JSON invalide" });
