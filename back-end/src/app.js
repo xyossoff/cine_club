@@ -1,6 +1,7 @@
 const express = require("express");
-const { z } = require("zod")
+const { z } = require("zod");
 const { NotFoundError, ValidationError } = require("./errors");
+const path = require("node:path");
 
 const TYPES = [
     "film", 
@@ -59,6 +60,8 @@ function createApp(db) {
   const app = express();
 
   app.use(express.json());
+
+  app.use(express.static(path.join(__dirname, "..", "..", "front-end")));
 
   app.get("/media", (req, res) => {
     const type = req.query.type;

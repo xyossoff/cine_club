@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Pour un affichage correct sur téléphone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CinéClub</title>
+    <!-- Chemin relatif : le serveur l'envoie depuis front-end/ -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>CinéClub</h1>
+
+    <!-- Zone où on affichera les erreurs de l'API -->
+    <p id="erreur" role="alert"></p>
+
+      <!-- Les id servent à retrouver chaque champ en JS -->
+  <form id="formulaire">
+    <label>Titre <input id="title" type="text" required /></label>
+
+    <label>
+      Type
+      <select id="type">
+        <option value="film">Film</option>
+        <option value="video">Vidéo</option>
+        <option value="image">Image</option>
+      </select>
+    </label>
+
+    <!-- type="number" : le navigateur refuse déjà les décimales (step=1 par défaut) -->
+    <label>Année <input id="years" type="number" /></label>
+
+    <label>Description <textarea id="description"></textarea></label>
+
+    <!-- type="submit" déclenche l'événement "submit" du formulaire -->
+    <button type="submit">Ajouter</button>
+  </form>
+
+    <!-- La liste est vide : c'est app.js qui la remplit -->
+    <ul id="liste"></ul>
+
+    <!-- Le script est en FIN de body : les éléments ci-dessus existent déjà
+         quand il s'exécute, donc querySelector les trouve -->
+    <script src="app.js"></script>
+  </body>
+</html>
